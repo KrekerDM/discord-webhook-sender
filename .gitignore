@@ -7,3 +7,9 @@ run_log.txt
 build/
 dist/
 *.spec
+
+# сборка
+build/
+dist/
+release/
+*.spec
