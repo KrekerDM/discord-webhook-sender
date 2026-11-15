@@ -1,64 +1,22 @@
 class Colors:
-    BG_PRIMARY = "#141218"
-    SURFACE = "#141218"
-    SURFACE_DIM = "#0F0D13"
-    SURFACE_CONTAINER_LOWEST = "#0F0D13"
-    SURFACE_CONTAINER_LOW = "#1D1B20"
-    SURFACE_CONTAINER = "#211F26"
-    SURFACE_CONTAINER_HIGH = "#2B2930"
-    SURFACE_CONTAINER_HIGHEST = "#36333B"
-    SURFACE_BRIGHT = "#3B383F"
+    GROUND = "#14171B"
+    PANE = "#1B1F24"
+    RAISED = "#232830"
+    HOVER = "#2B313A"
+    HAIRLINE = "#2E343C"
 
-    BG_SECONDARY = SURFACE_CONTAINER_LOW
-    BG_TERTIARY = SURFACE_CONTAINER_LOWEST
-    BG_FLOATING = SURFACE_CONTAINER_HIGH
-    BG_MODIFIER_HOVER = "rgba(230,224,233,0.08)"
-    BG_MODIFIER_SELECTED = "rgba(230,224,233,0.12)"
-    BG_ACCENT = SURFACE_CONTAINER_HIGH
-    BG_INPUT = SURFACE_CONTAINER_HIGHEST
-    BG_CARD = SURFACE_CONTAINER
+    TEXT = "#E6E9EC"
+    TEXT_SOFT = "#A8B0B8"
+    TEXT_DIM = "#8D96A0"
 
-    TEXT_NORMAL = "#E6E0E9"
-    ON_SURFACE = "#E6E0E9"
-    TEXT_MUTED = "#ADA9B4"
-    ON_SURFACE_VARIANT = "#CAC4D0"
-    TEXT_FAINT = "#8A8593"
-    TEXT_LINK = "#B9C3FF"
-    TEXT_POSITIVE = "#8FDA9C"
-    TEXT_DANGER = "#FFB4AB"
-    TEXT_WARNING = "#F6C161"
-    HEADER_SECONDARY = "#CAC4D0"
+    # The one colour: a deviation (an error, a limit reached, a destructive action).
+    ACCENT = "#FF6B4A"
+    ON_ACCENT = "#130603"
+    # Hover on the light primary button; pure white jumps next to TEXT.
+    LIFT = "#F4F6F8"
 
-    PRIMARY = "#B9C3FF"
-    PRIMARY_CONTAINER = "#3D4BC7"
-    ON_PRIMARY_CONTAINER = "#FFFFFF"
-    PRIMARY_HOVER = "#525FDA"
-    PRIMARY_ACTIVE = "#2E3AA8"
-    SECONDARY_CONTAINER = "#3F4251"
-
-    BLURPLE = PRIMARY_CONTAINER
-    BLURPLE_HOVER = PRIMARY_HOVER
-    BLURPLE_ACTIVE = PRIMARY_ACTIVE
-
-    GREEN = "#2E6E3B"
-    GREEN_HOVER = "#255A30"
-    RED = "#8C1D1B"
-    RED_HOVER = "#93000A"
-    GREY_BTN = SURFACE_CONTAINER_HIGH
-    GREY_BTN_HOVER = SURFACE_BRIGHT
-
-    OUTLINE = "#948F99"
-    OUTLINE_VARIANT = "#49454E"
-    DIVIDER = OUTLINE_VARIANT
-    DIVIDER_SOFT = "#322F37"
-    SCROLLBAR_THUMB = "#49454E"
-    SCROLLBAR_THUMB_HOVER = "#5C5862"
-    SCROLLBAR_TRACK = "transparent"
-
-    BADGE_BOT_BG = "#5865f2"
-
-    FONT_FAMILY = '"Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif'
-    FONT_FAMILY_MONO = 'Consolas, "Courier New", monospace'
+    FONT_FAMILY = '"Golos Text", "Segoe UI", sans-serif'
+    FONT_FAMILY_MONO = '"PT Mono", Consolas, monospace'
 
 
 def stylesheet() -> str:
@@ -70,23 +28,22 @@ def stylesheet() -> str:
     }}
 
     QWidget {{
-        color: {c.ON_SURFACE};
-        selection-background-color: {c.PRIMARY_CONTAINER};
-        selection-color: white;
-        font-size: 14px;
+        color: {c.TEXT};
+        selection-background-color: {c.ACCENT};
+        selection-color: {c.ON_ACCENT};
+        font-size: 15px;
     }}
 
     QMainWindow, QDialog {{
-        background-color: {c.SURFACE};
+        background-color: {c.GROUND};
     }}
 
     QToolTip {{
-        background-color: {c.SURFACE_CONTAINER_HIGH};
-        color: {c.ON_SURFACE};
-        border: 1px solid {c.OUTLINE_VARIANT};
+        background-color: {c.RAISED};
+        color: {c.TEXT};
+        border: 1px solid {c.HAIRLINE};
         padding: 6px 10px;
-        border-radius: 8px;
-        font-size: 12px;
+        font-size: 13px;
     }}
 
     QScrollArea {{
@@ -99,16 +56,15 @@ def stylesheet() -> str:
 
     QScrollBar:vertical {{
         background: transparent;
-        width: 14px;
-        margin: 2px 2px 2px 0;
+        width: 8px;
+        margin: 0;
     }}
     QScrollBar::handle:vertical {{
-        background: {c.SCROLLBAR_THUMB};
-        border-radius: 6px;
+        background: {c.HAIRLINE};
         min-height: 32px;
     }}
     QScrollBar::handle:vertical:hover {{
-        background: {c.SCROLLBAR_THUMB_HOVER};
+        background: {c.TEXT_DIM};
     }}
     QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
         height: 0px;
@@ -118,11 +74,10 @@ def stylesheet() -> str:
     }}
     QScrollBar:horizontal {{
         background: transparent;
-        height: 12px;
+        height: 8px;
     }}
     QScrollBar::handle:horizontal {{
-        background: {c.SCROLLBAR_THUMB};
-        border-radius: 6px;
+        background: {c.HAIRLINE};
         min-width: 32px;
     }}
     QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
@@ -130,302 +85,299 @@ def stylesheet() -> str:
     }}
 
     QSplitter::handle {{
-        background-color: {c.DIVIDER_SOFT};
+        background-color: {c.HAIRLINE};
         width: 1px;
     }}
 
     QLabel[class="section-title"] {{
-        color: {c.PRIMARY};
-        font-size: 12px;
-        font-weight: 700;
+        color: {c.TEXT};
+        font-size: 15px;
         padding: 0;
     }}
     QLabel[class="field-label"] {{
-        color: {c.ON_SURFACE_VARIANT};
-        font-size: 12px;
-        font-weight: 600;
+        color: {c.TEXT_DIM};
+        font-size: 13px;
     }}
     QLabel[class="hint"] {{
-        color: {c.TEXT_FAINT};
-        font-size: 12px;
+        color: {c.TEXT_DIM};
+        font-size: 13px;
     }}
     QLabel[class="counter"] {{
-        color: {c.TEXT_FAINT};
-        font-size: 12px;
+        color: {c.TEXT_DIM};
+        font-family: {c.FONT_FAMILY_MONO};
+        font-size: 13px;
     }}
     QLabel[class="counter-warn"] {{
-        color: {c.TEXT_WARNING};
-        font-size: 12px;
+        color: {c.TEXT};
+        font-family: {c.FONT_FAMILY_MONO};
+        font-size: 13px;
     }}
     QLabel[class="counter-danger"] {{
-        color: {c.TEXT_DANGER};
-        font-size: 12px;
+        color: {c.ACCENT};
+        font-family: {c.FONT_FAMILY_MONO};
+        font-size: 13px;
     }}
     QLabel[class="app-title"] {{
-        color: {c.ON_SURFACE};
-        font-size: 16px;
-        font-weight: 700;
+        color: {c.TEXT};
+        font-size: 18px;
     }}
     QLabel[class="app-sub"] {{
-        color: {c.TEXT_MUTED};
-        font-size: 12px;
+        color: {c.TEXT_SOFT};
+        font-size: 13px;
     }}
 
     QFrame[class="divider"] {{
-        background-color: {c.DIVIDER_SOFT};
+        background-color: {c.HAIRLINE};
         max-height: 1px;
         min-height: 1px;
         border: none;
     }}
     QFrame[class="card"] {{
-        background-color: {c.BG_CARD};
-        border-radius: 16px;
-        border: 1px solid {c.DIVIDER_SOFT};
+        background-color: {c.PANE};
+        border: none;
     }}
     QFrame[class="topbar"] {{
-        background-color: {c.SURFACE_CONTAINER_LOW};
-        border-bottom: 1px solid {c.DIVIDER_SOFT};
+        background-color: {c.PANE};
+        border-bottom: 1px solid {c.HAIRLINE};
     }}
     QFrame[class="statusbar"] {{
-        background-color: {c.SURFACE_CONTAINER_LOW};
-        border-top: 1px solid {c.DIVIDER_SOFT};
+        background-color: {c.PANE};
+        border-top: 1px solid {c.HAIRLINE};
     }}
     QFrame[class="navpanel"] {{
-        background-color: {c.SURFACE_CONTAINER_LOW};
+        background-color: {c.PANE};
+        border-right: 1px solid {c.HAIRLINE};
     }}
     QFrame[class="sidebar"] {{
-        background-color: {c.SURFACE_CONTAINER_LOWEST};
+        background-color: {c.GROUND};
+        border-right: 1px solid {c.HAIRLINE};
     }}
     QFrame[class="preview-panel"] {{
         background-color: #1a1c22;
     }}
 
     QLineEdit, QPlainTextEdit, QTextEdit {{
-        background-color: {c.BG_INPUT};
-        color: {c.ON_SURFACE};
-        border: none;
-        border-bottom: 2px solid {c.OUTLINE_VARIANT};
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-        padding: 10px 12px;
-        font-size: 14px;
+        background-color: {c.GROUND};
+        color: {c.TEXT};
+        border: 1px solid {c.HAIRLINE};
+        padding: 8px 12px;
+        font-size: 15px;
     }}
     QLineEdit:hover, QPlainTextEdit:hover {{
-        background-color: {c.SURFACE_BRIGHT};
+        border-color: {c.TEXT_DIM};
     }}
     QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus {{
-        border-bottom: 2px solid {c.PRIMARY};
+        border-color: {c.TEXT};
     }}
     QLineEdit:disabled, QPlainTextEdit:disabled {{
-        color: {c.TEXT_FAINT};
+        color: {c.TEXT_DIM};
     }}
     QLineEdit[error="true"], QPlainTextEdit[error="true"] {{
-        border-bottom: 2px solid {c.TEXT_DANGER};
+        border-color: {c.ACCENT};
     }}
 
     QSpinBox {{
-        background-color: {c.BG_INPUT};
-        border: none;
-        border-bottom: 2px solid {c.OUTLINE_VARIANT};
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
+        background-color: {c.GROUND};
+        border: 1px solid {c.HAIRLINE};
         padding: 6px 10px;
-        color: {c.ON_SURFACE};
+        color: {c.TEXT};
+        font-family: {c.FONT_FAMILY_MONO};
     }}
-    QSpinBox:focus {{ border-bottom: 2px solid {c.PRIMARY}; }}
+    QSpinBox:focus {{ border-color: {c.TEXT}; }}
 
     QComboBox {{
-        background-color: {c.BG_INPUT};
-        border: none;
-        border-bottom: 2px solid {c.OUTLINE_VARIANT};
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-        padding: 9px 12px;
-        color: {c.ON_SURFACE};
-        font-size: 14px;
+        background-color: {c.GROUND};
+        border: 1px solid {c.HAIRLINE};
+        padding: 7px 12px;
+        color: {c.TEXT};
+        font-size: 15px;
     }}
-    QComboBox:hover {{ background-color: {c.SURFACE_BRIGHT}; }}
+    QComboBox:hover {{ border-color: {c.TEXT_DIM}; }}
+    QComboBox:on {{ border-color: {c.TEXT}; }}
     QComboBox::drop-down {{ border: none; width: 26px; }}
     QComboBox QAbstractItemView {{
-        background-color: {c.SURFACE_CONTAINER_HIGH};
-        color: {c.ON_SURFACE};
-        border: 1px solid {c.OUTLINE_VARIANT};
-        border-radius: 12px;
-        selection-background-color: {c.PRIMARY_CONTAINER};
-        padding: 6px;
+        background-color: {c.RAISED};
+        color: {c.TEXT_SOFT};
+        border: 1px solid {c.HAIRLINE};
+        selection-background-color: {c.HOVER};
+        selection-color: {c.TEXT};
+        padding: 4px;
         outline: none;
     }}
 
     QCheckBox {{
-        color: {c.ON_SURFACE};
-        font-size: 14px;
+        color: {c.TEXT};
+        font-size: 15px;
         spacing: 10px;
     }}
     QCheckBox::indicator {{
-        width: 20px;
-        height: 20px;
-        border-radius: 5px;
-        border: 2px solid {c.OUTLINE};
+        width: 16px;
+        height: 16px;
+        border: 1px solid {c.TEXT_DIM};
         background-color: transparent;
     }}
     QCheckBox::indicator:hover {{
-        border-color: {c.PRIMARY};
+        border-color: {c.TEXT};
     }}
     QCheckBox::indicator:checked {{
-        border-color: {c.PRIMARY};
-        background-color: {c.PRIMARY};
+        border-color: {c.TEXT};
+        background-color: {c.TEXT};
         image: none;
     }}
 
     QPushButton {{
-        border: none;
-        border-radius: 999px;
-        padding: 10px 20px;
-        font-size: 13px;
-        font-weight: 600;
-        background-color: {c.SURFACE_CONTAINER_HIGH};
-        color: {c.ON_SURFACE};
+        border: 1px solid {c.HAIRLINE};
+        padding: 9px 18px;
+        font-family: {c.FONT_FAMILY_MONO};
+        font-size: 14px;
+        background-color: transparent;
+        color: {c.TEXT};
     }}
-    QPushButton:hover {{ background-color: {c.SURFACE_BRIGHT}; }}
-    QPushButton:disabled {{ background-color: {c.SURFACE_CONTAINER}; color: {c.TEXT_FAINT}; }}
+    QPushButton:hover {{ border-color: {c.TEXT}; }}
+    QPushButton:disabled {{ color: {c.TEXT_DIM}; border-color: {c.HAIRLINE}; }}
 
-    QPushButton[class="primary"] {{
-        background-color: {c.PRIMARY_CONTAINER};
-        color: {c.ON_PRIMARY_CONTAINER};
-        padding: 11px 24px;
+    QPushButton[class="primary"], QPushButton[class="success"] {{
+        background-color: {c.TEXT};
+        border-color: {c.TEXT};
+        color: {c.GROUND};
+        padding: 10px 22px;
     }}
-    QPushButton[class="primary"]:hover {{ background-color: {c.PRIMARY_HOVER}; }}
-    QPushButton[class="primary"]:pressed {{ background-color: {c.PRIMARY_ACTIVE}; }}
+    QPushButton[class="primary"]:hover, QPushButton[class="success"]:hover {{
+        background-color: {c.LIFT};
+        border-color: {c.LIFT};
+    }}
+    QPushButton[class="primary"]:pressed, QPushButton[class="success"]:pressed {{
+        background-color: {c.TEXT_SOFT};
+        border-color: {c.TEXT_SOFT};
+    }}
+    QPushButton[class="primary"]:disabled {{
+        background-color: {c.RAISED};
+        border-color: {c.RAISED};
+        color: {c.TEXT_DIM};
+    }}
 
     QPushButton[class="danger"] {{
         background-color: transparent;
-        color: {c.TEXT_DANGER};
-        border: 1px solid {c.OUTLINE_VARIANT};
+        color: {c.ACCENT};
+        border: 1px solid {c.ACCENT};
     }}
-    QPushButton[class="danger"]:hover {{ background-color: {c.RED}; color: white; border-color: transparent; }}
-
-    QPushButton[class="success"] {{
-        background-color: {c.GREEN};
-        color: white;
-    }}
-    QPushButton[class="success"]:hover {{ background-color: {c.GREEN_HOVER}; }}
+    QPushButton[class="danger"]:hover {{ background-color: {c.ACCENT}; color: {c.ON_ACCENT}; }}
 
     QPushButton[class="ghost"] {{
         background-color: transparent;
-        color: {c.ON_SURFACE_VARIANT};
-        padding: 8px 14px;
-        font-weight: 500;
+        border-color: transparent;
+        color: {c.TEXT_SOFT};
+        padding: 6px 12px;
     }}
     QPushButton[class="ghost"]:hover {{
-        background-color: {c.BG_MODIFIER_HOVER};
-        color: {c.ON_SURFACE};
+        background-color: {c.HOVER};
+        color: {c.TEXT};
     }}
 
     QPushButton[class="link"] {{
         background-color: transparent;
-        color: {c.TEXT_LINK};
-        font-weight: 500;
+        border: none;
+        color: {c.TEXT};
+        font-family: {c.FONT_FAMILY};
+        text-decoration: underline;
         padding: 2px;
-        border-radius: 4px;
     }}
-    QPushButton[class="link"]:hover {{ text-decoration: underline; }}
+    QPushButton[class="link"]:hover {{ color: {c.LIFT}; }}
 
     QPushButton[class="icon"] {{
         background-color: transparent;
-        border-radius: 18px;
+        border-color: transparent;
         padding: 4px;
-        color: {c.ON_SURFACE_VARIANT};
+        color: {c.TEXT_SOFT};
     }}
     QPushButton[class="icon"]:hover {{
-        background-color: {c.BG_MODIFIER_HOVER};
-        color: {c.ON_SURFACE};
+        border-color: {c.HAIRLINE};
+        color: {c.TEXT};
     }}
 
     QPushButton[class="navitem"] {{
         background-color: transparent;
-        color: {c.ON_SURFACE_VARIANT};
+        border: none;
+        color: {c.TEXT_SOFT};
         text-align: left;
-        padding: 12px 16px;
-        border-radius: 24px;
-        font-weight: 600;
-        font-size: 14px;
+        padding: 10px 12px;
+        font-family: {c.FONT_FAMILY};
+        font-size: 15px;
     }}
     QPushButton[class="navitem"]:hover {{
-        background-color: {c.BG_MODIFIER_HOVER};
-        color: {c.ON_SURFACE};
+        background-color: {c.HOVER};
+        color: {c.TEXT};
     }}
     QPushButton[class="navitem-active"] {{
-        background-color: {c.SECONDARY_CONTAINER};
-        color: {c.ON_SURFACE};
+        background-color: {c.RAISED};
+        border: none;
+        color: {c.TEXT};
         text-align: left;
-        padding: 12px 16px;
-        border-radius: 24px;
-        font-weight: 700;
-        font-size: 14px;
+        padding: 10px 12px;
+        font-family: {c.FONT_FAMILY};
+        font-size: 15px;
     }}
 
     QPushButton[class="profile-item"] {{
         background-color: transparent;
-        color: {c.ON_SURFACE};
+        border: none;
+        color: {c.TEXT_SOFT};
         text-align: left;
         padding: 8px;
-        border-radius: 16px;
-        font-weight: 500;
+        font-family: {c.FONT_FAMILY};
     }}
     QPushButton[class="profile-item"]:hover {{
-        background-color: {c.BG_MODIFIER_HOVER};
+        background-color: {c.HOVER};
+        color: {c.TEXT};
     }}
     QPushButton[class="profile-item-active"] {{
-        background-color: {c.SECONDARY_CONTAINER};
-        color: {c.ON_SURFACE};
+        background-color: {c.RAISED};
+        border: none;
+        color: {c.TEXT};
         text-align: left;
         padding: 8px;
-        border-radius: 16px;
-        font-weight: 600;
+        font-family: {c.FONT_FAMILY};
     }}
 
     QListWidget {{
-        background-color: {c.SURFACE_CONTAINER_HIGH};
-        color: {c.ON_SURFACE};
-        border: 1px solid {c.OUTLINE_VARIANT};
-        border-radius: 12px;
-        padding: 4px;
+        background-color: {c.GROUND};
+        color: {c.TEXT};
+        border: 1px solid {c.HAIRLINE};
+        padding: 0;
         outline: none;
     }}
     QListWidget::item {{
         background-color: transparent;
-        border-radius: 10px;
+        border-bottom: 1px solid {c.HAIRLINE};
         padding: 2px;
-        margin: 2px;
+        margin: 0;
     }}
     QListWidget::item:selected, QListWidget::item:hover {{
-        background-color: {c.BG_MODIFIER_HOVER};
+        background-color: {c.HOVER};
     }}
 
     QMenu {{
-        background-color: {c.SURFACE_CONTAINER_HIGH};
-        border: 1px solid {c.OUTLINE_VARIANT};
-        border-radius: 12px;
-        padding: 6px;
+        background-color: {c.RAISED};
+        border: 1px solid {c.HAIRLINE};
+        padding: 4px;
     }}
     QMenu::item {{
-        padding: 9px 14px;
-        border-radius: 8px;
-        color: {c.ON_SURFACE};
-        font-size: 13px;
+        padding: 8px 14px;
+        color: {c.TEXT_SOFT};
+        font-size: 14px;
     }}
     QMenu::item:selected {{
-        background-color: {c.PRIMARY_CONTAINER};
-        color: white;
+        background-color: {c.HOVER};
+        color: {c.TEXT};
     }}
     QMenu::separator {{
         height: 1px;
-        background: {c.DIVIDER_SOFT};
-        margin: 4px 8px;
+        background: {c.HAIRLINE};
+        margin: 4px 0;
     }}
 
     QMessageBox {{
-        background-color: {c.SURFACE_CONTAINER_HIGH};
+        background-color: {c.RAISED};
     }}
 
     QTabWidget::pane {{
@@ -433,7 +385,7 @@ def stylesheet() -> str:
     }}
 
     QStatusBar {{
-        background-color: {c.SURFACE_CONTAINER_LOW};
-        color: {c.TEXT_MUTED};
+        background-color: {c.PANE};
+        color: {c.TEXT_SOFT};
     }}
     """

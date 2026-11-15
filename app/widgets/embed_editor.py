@@ -47,7 +47,7 @@ class EmbedEditor(QFrame):
         outer.setSpacing(0)
 
         header = QWidget()
-        header.setStyleSheet(f"background-color: {self._bar_color()}; border-top-left-radius: 8px; border-top-right-radius: 8px;")
+        header.setStyleSheet(f"background-color: {self._bar_color()};")
         header.setFixedHeight(6)
         outer.addWidget(header)
         self._header_bar = header
@@ -339,7 +339,7 @@ class EmbedEditor(QFrame):
     def _on_color_change(self, value: int) -> None:
         self.embed.color = value
         self._header_bar.setStyleSheet(
-            f"background-color: {self._bar_color()}; border-top-left-radius: 8px; border-top-right-radius: 8px;"
+            f"background-color: {self._bar_color()};"
         )
         self.changed.emit()
 

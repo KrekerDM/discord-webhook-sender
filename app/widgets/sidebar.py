@@ -8,14 +8,7 @@ from PySide6.QtWidgets import (
 from app.config import AUTHOR_NAME, AUTHOR_URL, APP_NAME, APP_VERSION
 from app.i18n import LANGUAGES, get_language, tr
 from app.models import WebhookProfile
-
-_AVATAR_COLORS = ["#5865f2", "#23a55a", "#f23f42", "#f0b232", "#eb459e", "#1abc9c", "#e67e22", "#9b59b6"]
-
-
-def _avatar_color(seed: str) -> str:
-    if not seed:
-        return _AVATAR_COLORS[0]
-    return _AVATAR_COLORS[sum(ord(c) for c in seed) % len(_AVATAR_COLORS)]
+from app.theme import Colors
 
 
 class ProfileItem(QPushButton):
@@ -40,8 +33,7 @@ class ProfileItem(QPushButton):
         avatar.setFixedSize(36, 36)
         avatar.setAlignment(Qt.AlignCenter)
         avatar.setStyleSheet(
-            f"background-color: {_avatar_color(profile.id)}; color: white; border-radius: 18px; "
-            f"font-weight: 700; font-size: 14px;"
+            f"background-color: {Colors.RAISED}; color: {Colors.TEXT}; font-family: {Colors.FONT_FAMILY_MONO}; font-size: 14px;"
         )
         layout.addWidget(avatar)
 
@@ -49,12 +41,12 @@ class ProfileItem(QPushButton):
         text_col.setSpacing(1)
         name_label = QLabel(profile.name)
         name_label.setTextFormat(Qt.PlainText)
-        name_label.setStyleSheet("background: transparent; color: #f2f3f5; font-weight: 600; font-size: 13px;")
+        name_label.setStyleSheet(f"background: transparent; color: {Colors.TEXT}; font-size: 14px;")
         text_col.addWidget(name_label)
 
         masked = self._mask_url(profile.url)
         url_label = QLabel(masked)
-        url_label.setStyleSheet("background: transparent; color: #949ba4; font-size: 11px;")
+        url_label.setStyleSheet(f"background: transparent; color: {Colors.TEXT_DIM}; font-family: {Colors.FONT_FAMILY_MONO}; font-size: 12px;")
         text_col.addWidget(url_label)
 
         layout.addLayout(text_col, 1)
@@ -98,9 +90,8 @@ class Sidebar(QFrame):
         header.setFixedHeight(52)
         h_layout = QHBoxLayout(header)
         h_layout.setContentsMargins(16, 0, 12, 0)
-        title = QLabel(APP_NAME.upper())
+        title = QLabel(APP_NAME)
         title.setProperty("class", "app-title")
-        title.setStyleSheet("font-size: 13px; font-weight: 800; letter-spacing: 0.02em;")
         h_layout.addWidget(title)
         h_layout.addStretch(1)
         root.addWidget(header)
@@ -167,7 +158,7 @@ class Sidebar(QFrame):
         credit_btn = QPushButton(tr("sidebar.made_by", author=AUTHOR_NAME))
         credit_btn.setProperty("class", "link")
         credit_btn.setCursor(Qt.PointingHandCursor)
-        credit_btn.setStyleSheet("text-align: left; padding: 0; font-size: 12px;")
+        credit_btn.setStyleSheet("text-align: left; padding: 0; font-size: 13px;")
         credit_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(AUTHOR_URL)))
         f_layout.addWidget(credit_btn)
         version_label = QLabel(f"v{APP_VERSION}")

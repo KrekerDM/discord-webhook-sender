@@ -10,13 +10,11 @@ from app.main_window import MainWindow
 
 
 def _load_app_font() -> str:
-    font_path = RESOURCE_DIR / "assets" / "fonts" / "Inter.ttf"
-    if font_path.exists():
-        font_id = QFontDatabase.addApplicationFont(str(font_path))
-        families = QFontDatabase.applicationFontFamilies(font_id)
-        if families:
-            return families[0]
-    return "Segoe UI"
+    fonts = RESOURCE_DIR / "assets" / "fonts"
+    QFontDatabase.addApplicationFont(str(fonts / "PTMono-Regular.ttf"))
+    font_id = QFontDatabase.addApplicationFont(str(fonts / "GolosText-Regular.ttf"))
+    families = QFontDatabase.applicationFontFamilies(font_id) if font_id >= 0 else []
+    return families[0] if families else "Segoe UI"
 
 
 def main() -> None:

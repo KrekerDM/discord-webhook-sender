@@ -11,7 +11,20 @@ from app.i18n import tr
 from app.image_loader import ImageLoader, circular_pixmap, rounded_pixmap
 from app.models import MessageState, Embed
 from app.utils import markdown_to_html, now_clock_time, int_to_hex, bytes_human
-from app.theme import Colors
+
+
+class Discord:
+    TEXT_NORMAL = "#E6E0E9"
+    TEXT_MUTED = "#ADA9B4"
+    TEXT_FAINT = "#8A8593"
+    TEXT_LINK = "#B9C3FF"
+    HEADER_SECONDARY = "#CAC4D0"
+    SURFACE_CONTAINER_HIGH = "#2B2930"
+    SURFACE_CONTAINER_HIGHEST = "#36333B"
+    OUTLINE_VARIANT = "#49454E"
+    BLURPLE = "#3D4BC7"
+    BADGE_BOT_BG = "#5865f2"
+
 
 EMBED_MAX_WIDTH = 432
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}
@@ -22,7 +35,7 @@ def _default_avatar_pixmap(size: int) -> QPixmap:
     pixmap.fill(Qt.transparent)
     painter = QPainter(pixmap)
     painter.setRenderHint(QPainter.Antialiasing)
-    painter.setBrush(QColor(Colors.BLURPLE))
+    painter.setBrush(QColor(Discord.BLURPLE))
     painter.setPen(Qt.NoPen)
     painter.drawEllipse(0, 0, size, size)
     pen = QPen(QColor("white"))
@@ -88,7 +101,7 @@ class RemoteImageBlock(QLabel):
         self.setVisible(True)
 
 
-def _rich_label(size: int = 14, weight: int = 400, color: str = Colors.TEXT_NORMAL) -> QLabel:
+def _rich_label(size: int = 14, weight: int = 400, color: str = Discord.TEXT_NORMAL) -> QLabel:
     lbl = QLabel()
     lbl.setWordWrap(True)
     lbl.setTextFormat(Qt.RichText)
@@ -116,7 +129,7 @@ def _file_icon_pixmap(size: int = 36) -> QPixmap:
     body.lineTo(m, m + h)
     body.closeSubpath()
     painter.setPen(Qt.NoPen)
-    painter.setBrush(QColor(Colors.SURFACE_CONTAINER_HIGHEST))
+    painter.setBrush(QColor(Discord.SURFACE_CONTAINER_HIGHEST))
     painter.drawPath(body)
 
     fold_path = QPainterPath()
@@ -124,10 +137,10 @@ def _file_icon_pixmap(size: int = 36) -> QPixmap:
     fold_path.lineTo(m + w, m + fold)
     fold_path.lineTo(m + w - fold, m + fold)
     fold_path.closeSubpath()
-    painter.setBrush(QColor(Colors.OUTLINE_VARIANT))
+    painter.setBrush(QColor(Discord.OUTLINE_VARIANT))
     painter.drawPath(fold_path)
 
-    pen = QPen(QColor(Colors.TEXT_MUTED))
+    pen = QPen(QColor(Discord.TEXT_MUTED))
     pen.setWidthF(max(1.0, size * 0.045))
     pen.setCapStyle(Qt.RoundCap)
     painter.setPen(pen)
@@ -159,7 +172,7 @@ class FileAttachmentPreview(QFrame):
             layout.addWidget(img)
             return
 
-        self.setStyleSheet(f"background-color: {Colors.SURFACE_CONTAINER_HIGH}; border-radius: 8px;")
+        self.setStyleSheet(f"background-color: {Discord.SURFACE_CONTAINER_HIGH}; border-radius: 8px;")
         layout = QHBoxLayout(self)
         layout.setContentsMargins(12, 10, 16, 10)
         layout.setSpacing(12)
@@ -171,7 +184,7 @@ class FileAttachmentPreview(QFrame):
 
         text_col = QVBoxLayout()
         text_col.setSpacing(2)
-        name_lbl = _rich_label(size=14, weight=600, color=Colors.TEXT_LINK)
+        name_lbl = _rich_label(size=14, weight=600, color=Discord.TEXT_LINK)
         name_lbl.setTextFormat(Qt.PlainText)
         name_lbl.setText(name)
         text_col.addWidget(name_lbl)
@@ -180,7 +193,7 @@ class FileAttachmentPreview(QFrame):
             size_txt = bytes_human(os.path.getsize(path))
         except OSError:
             size_txt = ""
-        size_lbl = _rich_label(size=12, weight=400, color=Colors.TEXT_MUTED)
+        size_lbl = _rich_label(size=12, weight=400, color=Discord.TEXT_MUTED)
         size_lbl.setText(size_txt)
         text_col.addWidget(size_lbl)
 
@@ -194,10 +207,10 @@ class FieldPreview(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(2)
-        name_lbl = _rich_label(size=13, weight=700, color=Colors.HEADER_SECONDARY)
+        name_lbl = _rich_label(size=13, weight=700, color=Discord.HEADER_SECONDARY)
         name_lbl.setText(markdown_to_html(name, allow_links=True) or "​")
         layout.addWidget(name_lbl)
-        value_lbl = _rich_label(size=14, weight=400, color=Colors.TEXT_NORMAL)
+        value_lbl = _rich_label(size=14, weight=400, color=Discord.TEXT_NORMAL)
         value_lbl.setText(markdown_to_html(value, allow_links=True) or "​")
         layout.addWidget(value_lbl)
 
@@ -244,26 +257,26 @@ class EmbedPreview(QFrame):
                 icon = RemoteAvatar(20, circular=True)
                 icon.set_url(embed.author_icon)
                 author_row.addWidget(icon)
-            author_lbl = _rich_label(size=14, weight=700, color=Colors.TEXT_NORMAL)
+            author_lbl = _rich_label(size=14, weight=700, color=Discord.TEXT_NORMAL)
             text = _html_escape(embed.author_name.strip())
             if embed.author_url.strip():
-                author_lbl.setText(f'<a href="{_html_escape(embed.author_url.strip())}" style="color:{Colors.TEXT_NORMAL};text-decoration:none;">{text}</a>')
+                author_lbl.setText(f'<a href="{_html_escape(embed.author_url.strip())}" style="color:{Discord.TEXT_NORMAL};text-decoration:none;">{text}</a>')
             else:
                 author_lbl.setText(text)
             author_row.addWidget(author_lbl, 1)
             left_col.addLayout(author_row)
 
         if embed.title.strip():
-            title_lbl = _rich_label(size=15, weight=700, color=Colors.TEXT_LINK if embed.url.strip() else Colors.TEXT_NORMAL)
+            title_lbl = _rich_label(size=15, weight=700, color=Discord.TEXT_LINK if embed.url.strip() else Discord.TEXT_NORMAL)
             title_text = _html_escape(embed.title.strip())
             if embed.url.strip():
-                title_lbl.setText(f'<a href="{_html_escape(embed.url.strip())}" style="color:{Colors.TEXT_LINK};text-decoration:none;">{title_text}</a>')
+                title_lbl.setText(f'<a href="{_html_escape(embed.url.strip())}" style="color:{Discord.TEXT_LINK};text-decoration:none;">{title_text}</a>')
             else:
                 title_lbl.setText(title_text)
             left_col.addWidget(title_lbl)
 
         if embed.description.strip():
-            desc_lbl = _rich_label(size=14, weight=400, color=Colors.TEXT_NORMAL)
+            desc_lbl = _rich_label(size=14, weight=400, color=Discord.TEXT_NORMAL)
             desc_lbl.setText(markdown_to_html(embed.description, allow_links=True))
             left_col.addWidget(desc_lbl)
 
@@ -307,7 +320,7 @@ class EmbedPreview(QFrame):
             footer_text = embed.footer_text.strip()
             if embed.use_timestamp:
                 footer_text += f"  •  {tr('preview.today_at', time=now_clock_time())}"
-            footer_lbl = _rich_label(size=12, weight=500, color=Colors.TEXT_MUTED)
+            footer_lbl = _rich_label(size=12, weight=500, color=Discord.TEXT_MUTED)
             footer_lbl.setText(markdown_to_html(footer_text))
             footer_row.addWidget(footer_lbl, 1)
             left_col.addLayout(footer_row)
@@ -360,13 +373,13 @@ class MessagePreview(QFrame):
         self.bot_badge = QLabel(tr("preview.bot_badge"))
         self.bot_badge.setFixedHeight(15)
         self.bot_badge.setStyleSheet(
-            f"background-color: {Colors.BADGE_BOT_BG}; color: white; font-size: 10px; font-weight: 700; "
+            f"background-color: {Discord.BADGE_BOT_BG}; color: white; font-size: 10px; font-weight: 700; "
             f"border-radius: 3px; padding: 0px 4px;"
         )
         header_row.addWidget(self.bot_badge)
 
         self.timestamp_lbl = QLabel(tr("preview.today_at", time=now_clock_time()))
-        self.timestamp_lbl.setStyleSheet(f"background: transparent; color: {Colors.TEXT_FAINT}; font-size: 12px;")
+        self.timestamp_lbl.setStyleSheet(f"background: transparent; color: {Discord.TEXT_FAINT}; font-size: 12px;")
         header_row.addWidget(self.timestamp_lbl)
         header_row.addStretch(1)
         col.addLayout(header_row)

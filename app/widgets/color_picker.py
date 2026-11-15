@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 
 from app.config import DEFAULT_EMBED_COLOR
 from app.i18n import tr
+from app.theme import Colors
 from app.utils import hex_to_int, int_to_hex
 
 PRESETS = [
@@ -24,8 +25,8 @@ class ColorSwatch(QToolButton):
         self.setFixedSize(20, 20)
         self.setCursor(Qt.PointingHandCursor)
         self.setStyleSheet(
-            f"QToolButton {{ background-color: {int_to_hex(color)}; border-radius: 10px; border: 2px solid transparent; }}"
-            f"QToolButton:hover {{ border: 2px solid white; }}"
+            f"QToolButton {{ background-color: {int_to_hex(color)}; border: 2px solid transparent; }}"
+            f"QToolButton:hover {{ border: 2px solid {Colors.TEXT}; }}"
         )
 
 
@@ -82,7 +83,7 @@ class ColorPicker(QWidget):
     def _refresh(self) -> None:
         hex_str = int_to_hex(self._color)
         self._swatch.setStyleSheet(
-            f"background-color: {hex_str}; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);"
+            f"background-color: {hex_str}; border: 1px solid {Colors.HAIRLINE};"
         )
         self._hex_edit.setText(hex_str)
 
@@ -97,7 +98,7 @@ class ColorPicker(QWidget):
         if value is not None:
             self._color = value
             self._swatch.setStyleSheet(
-                f"background-color: {int_to_hex(value)}; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);"
+                f"background-color: {int_to_hex(value)}; border: 1px solid {Colors.HAIRLINE};"
             )
             self.colorChanged.emit(value)
 

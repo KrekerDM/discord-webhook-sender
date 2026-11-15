@@ -1,6 +1,6 @@
 # Discord Webhook Sender
 
-Полнофункциональный десктоп-генератор сообщений для Discord-вебхуков. Интерфейс приложения — в стиле Material Design 3 (шрифт Inter, пронумерованная навигация 1–4, скруглённые filled-поля), а панель предпросмотра сообщения — пиксельно точная копия того, как оно будет выглядеть в самом Discord. Написан на Python + PySide6 (Qt).
+Полнофункциональный десктоп-генератор сообщений для Discord-вебхуков. Интерфейс приложения плоский и тёмный: прямые углы, шрифты Golos Text и PT Mono, шаги 01–04 в навигации, поля в тонкой рамке, а цветом помечены только ошибки и удаление. Панель предпросмотра показывает сообщение в цветах Discord, отдельно от оформления самого приложения. Написан на Python + PySide6 (Qt).
 
 Сделано [KrekerDM](https://github.com/KrekerDM).
 
@@ -26,7 +26,7 @@
 
 ## Шрифт
 
-Приложение подключает шрифт [Inter](https://github.com/rsms/inter) (SIL Open Font License) из `assets/fonts/Inter.ttf` — устанавливать в систему не нужно, он грузится динамически при старте. Лицензия лежит рядом в `assets/fonts/OFL.txt`.
+Приложение подключает шрифты [Golos Text](https://github.com/googlefonts/golos-text) и [PT Mono](https://fonts.google.com/specimen/PT+Mono) (SIL Open Font License) из `assets/fonts` — устанавливать в систему не нужно, они грузятся при старте. Лицензии лежат рядом: `OFL-GolosText.txt` и `OFL-PTMono.txt`.
 
 ## Установка и запуск
 
@@ -42,12 +42,11 @@ python main.py
 ```bash
 pip install pyinstaller
 pyinstaller --name "DiscordWebhookSender" --windowed --onefile ^
-  --add-data "assets/fonts/Inter.ttf;assets/fonts" ^
-  --add-data "assets/fonts/OFL.txt;assets/fonts" ^
+  --add-data "assets/fonts;assets/fonts" ^
   main.py
 ```
 
-Готовый файл появится в `dist/DiscordWebhookSender.exe` — один портативный exe, шрифт вшит внутрь. Папка `data/` с вебхуками, историей и шаблонами создастся рядом с exe при первом запуске.
+Готовый файл появится в `dist/DiscordWebhookSender.exe` — один портативный exe, шрифты вшиты внутрь. Папка `data/` с вебхуками, историей и шаблонами создастся рядом с exe при первом запуске.
 
 ## Структура проекта
 
@@ -60,7 +59,7 @@ app/
   discord_api.py             клиент Discord Webhook API + фоновый воркер на QThread
   image_loader.py             асинхронная подгрузка и обрезка (круг/скругление) картинок для превью
   utils.py                     markdown → rich text, валидация, форматирование
-  theme.py                      Material Design 3 палитра и QSS
+  theme.py                      палитра и QSS
   i18n.py                        строки интерфейса на ru/en/uk
   main_window.py                 сборка интерфейса
   widgets/

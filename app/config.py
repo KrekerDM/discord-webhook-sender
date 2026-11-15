@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 APP_NAME = "Discord Webhook Sender"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 AUTHOR_NAME = "KrekerDM"
 AUTHOR_URL = "https://github.com/KrekerDM"
 

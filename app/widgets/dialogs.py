@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
 from app import storage
 from app.discord_api import parse_webhook_url, DiscordAPIError
 from app.i18n import tr
+from app.theme import Colors
 from app.models import WebhookProfile, HistoryEntry
 
 
@@ -34,7 +35,7 @@ class WebhookDialog(QDialog):
         layout.addWidget(self.url_edit)
 
         self.error_label = QLabel("")
-        self.error_label.setStyleSheet("color: #f23f43; font-size: 12px;")
+        self.error_label.setStyleSheet(f"color: {Colors.ACCENT}; font-size: 13px;")
         self.error_label.setWordWrap(True)
         self.error_label.setVisible(False)
         layout.addWidget(self.error_label)
@@ -134,7 +135,6 @@ class TemplatesDialog(QDialog):
         h.setContentsMargins(8, 6, 8, 6)
         label = QLabel(name)
         label.setTextFormat(Qt.PlainText)
-        label.setStyleSheet("font-weight: 600;")
         h.addWidget(label, 1)
         load_btn = QPushButton(tr("dlg.templates.load"))
         load_btn.setProperty("class", "ghost")
@@ -217,7 +217,6 @@ class HistoryDialog(QDialog):
         when = time.strftime("%d.%m.%Y %H:%M", time.localtime(entry.sent_at))
         label = QLabel(entry.summary or tr("dlg.history.no_text"))
         label.setTextFormat(Qt.PlainText)
-        label.setStyleSheet("font-weight: 600;")
         top.addWidget(label, 1)
         v.addLayout(top)
 

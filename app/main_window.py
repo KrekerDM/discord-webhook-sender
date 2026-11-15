@@ -42,32 +42,14 @@ def _hint(text: str) -> QLabel:
 
 
 def step_icon(number: int, active: bool, size: int = 28) -> QIcon:
+    # The step number as a plain mono figure, no disc under it.
     pixmap = QPixmap(size, size)
     pixmap.fill(Qt.transparent)
     painter = QPainter(pixmap)
-    painter.setRenderHint(QPainter.Antialiasing)
-    painter.setPen(Qt.NoPen)
-    painter.setBrush(QColor(Colors.PRIMARY_CONTAINER if active else Colors.SURFACE_CONTAINER_HIGHEST))
-    painter.drawEllipse(0, 0, size, size)
-    painter.setPen(QColor("white" if active else Colors.ON_SURFACE_VARIANT))
-    font = QFont("Inter", int(size * 0.42), QFont.Bold)
-    painter.setFont(font)
-    painter.drawText(pixmap.rect(), Qt.AlignCenter, str(number))
-    painter.end()
-    return QIcon(pixmap)
-
-
-def kebab_icon(size: int = 20, color: str = Colors.ON_SURFACE_VARIANT) -> QIcon:
-    pixmap = QPixmap(size, size)
-    pixmap.fill(Qt.transparent)
-    painter = QPainter(pixmap)
-    painter.setRenderHint(QPainter.Antialiasing)
-    painter.setPen(Qt.NoPen)
-    painter.setBrush(QColor(color))
-    dot = max(2, round(size * 0.14))
-    cx = size / 2
-    for cy in (size * 0.22, size * 0.5, size * 0.78):
-        painter.drawEllipse(int(cx - dot / 2), int(cy - dot / 2), dot, dot)
+    painter.setRenderHint(QPainter.TextAntialiasing)
+    painter.setPen(QColor(Colors.TEXT if active else Colors.TEXT_DIM))
+    painter.setFont(QFont("PT Mono", int(size * 0.42)))
+    painter.drawText(pixmap.rect(), Qt.AlignLeft | Qt.AlignVCenter, f"{number:02d}")
     painter.end()
     return QIcon(pixmap)
 
@@ -150,7 +132,7 @@ class MainWindow(QMainWindow):
         info_col.setSpacing(2)
         self.profile_name_lbl = QLabel(tr("topbar.no_webhook"))
         self.profile_name_lbl.setTextFormat(Qt.PlainText)
-        self.profile_name_lbl.setStyleSheet("font-size: 15px; font-weight: 700;")
+        self.profile_name_lbl.setStyleSheet("font-size: 16px;")
         info_col.addWidget(self.profile_name_lbl)
 
         url_row = QHBoxLayout()
@@ -159,9 +141,8 @@ class MainWindow(QMainWindow):
         self.profile_url_lbl.setProperty("class", "hint")
         url_row.addWidget(self.profile_url_lbl)
         self._url_revealed = False
-        self.reveal_btn = QPushButton("👁")
-        self.reveal_btn.setProperty("class", "icon")
-        self.reveal_btn.setFixedSize(22, 22)
+        self.reveal_btn = QPushButton(tr("topbar.reveal"))
+        self.reveal_btn.setProperty("class", "ghost")
         self.reveal_btn.setToolTip(tr("topbar.reveal_tooltip"))
         self.reveal_btn.clicked.connect(self._toggle_url_reveal)
         url_row.addWidget(self.reveal_btn)
@@ -174,20 +155,13 @@ class MainWindow(QMainWindow):
         layout.addLayout(info_col, 1)
 
         self.editing_banner = QLabel("")
-        self.editing_banner.setStyleSheet("color: #f0b232; font-weight: 600; font-size: 12px;")
+        self.editing_banner.setStyleSheet(f"color: {Colors.TEXT}; font-size: 13px;")
         self.editing_banner.setVisible(False)
         layout.addWidget(self.editing_banner)
 
-        more_btn = QPushButton()
-        more_btn.setIcon(kebab_icon())
-        more_btn.setIconSize(QSize(20, 20))
-        more_btn.setFixedSize(36, 36)
+        more_btn = QPushButton(tr("topbar.more"))
         more_btn.setCursor(Qt.PointingHandCursor)
         more_btn.setToolTip(tr("topbar.more_tooltip"))
-        more_btn.setStyleSheet(
-            f"QPushButton {{ background-color: {Colors.SURFACE_CONTAINER_HIGH}; border-radius: 18px; }}"
-            f"QPushButton:hover {{ background-color: {Colors.SURFACE_BRIGHT}; }}"
-        )
         more_btn.clicked.connect(self._open_more_menu)
         layout.addWidget(more_btn)
 
@@ -457,6 +431,7 @@ class MainWindow(QMainWindow):
 
     def _toggle_url_reveal(self) -> None:
         self._url_revealed = not self._url_revealed
+        self.reveal_btn.setText(tr("topbar.conceal" if self._url_revealed else "topbar.reveal"))
         self._refresh_topbar()
 
     def _copy_url(self) -> None:
