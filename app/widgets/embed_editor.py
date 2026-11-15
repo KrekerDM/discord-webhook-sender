@@ -71,7 +71,7 @@ class EmbedEditor(QFrame):
         for symbol, tip, handler in (
             (tr("embed.up"), tr("embed.move_up"), lambda: self.moveUpRequested.emit(self)),
             (tr("embed.down"), tr("embed.move_down"), lambda: self.moveDownRequested.emit(self)),
-            (tr("embed.duplicate"), tr("embed.duplicate"), lambda: self.duplicateRequested.emit(self)),
+            (tr("embed.copy"), tr("embed.duplicate"), lambda: self.duplicateRequested.emit(self)),
             ("✕", tr("embed.delete"), lambda: self.removeRequested.emit(self)),
         ):
             btn = QPushButton(symbol)
