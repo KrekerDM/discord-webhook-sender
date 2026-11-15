@@ -33,7 +33,7 @@ class ProfileItem(QPushButton):
         avatar.setFixedSize(36, 36)
         avatar.setAlignment(Qt.AlignCenter)
         avatar.setStyleSheet(
-            f"background-color: {Colors.RAISED}; color: {Colors.TEXT}; font-family: {Colors.FONT_FAMILY_MONO}; font-size: 14px;"
+            f"background-color: {Colors.RAISED}; color: {Colors.TEXT}; font-family: {Colors.FONT_FAMILY_MONO}; font-size: 13px;"
         )
         layout.addWidget(avatar)
 
@@ -41,12 +41,12 @@ class ProfileItem(QPushButton):
         text_col.setSpacing(1)
         name_label = QLabel(profile.name)
         name_label.setTextFormat(Qt.PlainText)
-        name_label.setStyleSheet(f"background: transparent; color: {Colors.TEXT}; font-size: 14px;")
+        name_label.setStyleSheet(f"background: transparent; color: {Colors.TEXT}; font-size: 15px;")
         text_col.addWidget(name_label)
 
         masked = self._mask_url(profile.url)
         url_label = QLabel(masked)
-        url_label.setStyleSheet(f"background: transparent; color: {Colors.TEXT_DIM}; font-family: {Colors.FONT_FAMILY_MONO}; font-size: 12px;")
+        url_label.setStyleSheet(f"background: transparent; color: {Colors.TEXT_SOFT}; font-family: {Colors.FONT_FAMILY_MONO}; font-size: 13px;")
         text_col.addWidget(url_label)
 
         layout.addLayout(text_col, 1)
@@ -107,9 +107,8 @@ class Sidebar(QFrame):
         label.setProperty("class", "section-title")
         lh_layout.addWidget(label)
         lh_layout.addStretch(1)
-        add_btn = QPushButton("+")
-        add_btn.setProperty("class", "icon")
-        add_btn.setFixedSize(24, 24)
+        add_btn = QPushButton(tr("sidebar.add"))
+        add_btn.setProperty("class", "ghost")
         add_btn.setCursor(Qt.PointingHandCursor)
         add_btn.setToolTip(tr("sidebar.add_tooltip"))
         add_btn.clicked.connect(self.addRequested.emit)

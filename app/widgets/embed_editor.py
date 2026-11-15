@@ -62,22 +62,24 @@ class EmbedEditor(QFrame):
         top_row.addWidget(self.title_label)
         top_row.addStretch(1)
 
-        self.collapse_btn = QPushButton("▾")
-        self.collapse_btn.setProperty("class", "icon")
-        self.collapse_btn.setFixedSize(26, 26)
+        self.collapse_btn = QPushButton(tr("embed.collapse"))
+        self.collapse_btn.setProperty("class", "ghost")
         self.collapse_btn.setCursor(Qt.PointingHandCursor)
         self.collapse_btn.clicked.connect(self._toggle_collapse)
         top_row.addWidget(self.collapse_btn)
 
         for symbol, tip, handler in (
-            ("↑", tr("embed.move_up"), lambda: self.moveUpRequested.emit(self)),
-            ("↓", tr("embed.move_down"), lambda: self.moveDownRequested.emit(self)),
-            ("⧉", tr("embed.duplicate"), lambda: self.duplicateRequested.emit(self)),
+            (tr("embed.up"), tr("embed.move_up"), lambda: self.moveUpRequested.emit(self)),
+            (tr("embed.down"), tr("embed.move_down"), lambda: self.moveDownRequested.emit(self)),
+            (tr("embed.duplicate"), tr("embed.duplicate"), lambda: self.duplicateRequested.emit(self)),
             ("✕", tr("embed.delete"), lambda: self.removeRequested.emit(self)),
         ):
             btn = QPushButton(symbol)
-            btn.setProperty("class", "icon")
-            btn.setFixedSize(26, 26)
+            if symbol == "✕":
+                btn.setProperty("class", "icon")
+                btn.setFixedSize(26, 26)
+            else:
+                btn.setProperty("class", "ghost")
             btn.setCursor(Qt.PointingHandCursor)
             btn.setToolTip(tip)
             btn.clicked.connect(handler)
@@ -115,7 +117,7 @@ class EmbedEditor(QFrame):
     def _toggle_collapse(self) -> None:
         self._collapsed = not self._collapsed
         self.body.setVisible(not self._collapsed)
-        self.collapse_btn.setText("▸" if self._collapsed else "▾")
+        self.collapse_btn.setText(tr("embed.expand") if self._collapsed else tr("embed.collapse"))
 
     def set_index(self, index: int) -> None:
         self.title_label.setText(tr("embed.number", n=index + 1))

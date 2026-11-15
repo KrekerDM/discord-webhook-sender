@@ -30,13 +30,13 @@ class Toast(QFrame):
         self._text = QLabel()
         self._text.setWordWrap(True)
         self._text.setTextFormat(Qt.PlainText)
-        self._text.setStyleSheet("background: transparent; font-size: 14px;")
+        self._text.setStyleSheet("background: transparent; font-size: 15px;")
         layout.addWidget(self._text, 1)
 
         close_btn = QPushButton("✕")
         close_btn.setFixedSize(24, 24)
         close_btn.setCursor(Qt.PointingHandCursor)
-        close_btn.setStyleSheet(f"background: transparent; border: none; padding: 0; font-size: 11px; color: {Colors.TEXT_SOFT};")
+        close_btn.setStyleSheet(f"background: transparent; border: none; padding: 0; font-size: 13px; color: {Colors.TEXT_SOFT};")
         close_btn.clicked.connect(self.hide_toast)
         layout.addWidget(close_btn, 0, Qt.AlignTop)
 
@@ -53,7 +53,7 @@ class Toast(QFrame):
     def show_message(self, text: str, kind: str = "info", duration_ms: int = 4500) -> None:
         edge, fg = _KIND_STYLES.get(kind, _KIND_STYLES["info"])
         self.setStyleSheet(f"Toast {{ background-color: {Colors.RAISED}; border: 1px solid {edge}; }}")
-        self._text.setStyleSheet(f"background: transparent; color: {fg}; font-size: 14px;")
+        self._text.setStyleSheet(f"background: transparent; color: {fg}; font-size: 15px;")
         self._text.setText(truncate(text, _MAX_TOAST_LEN))
         self._opacity.setOpacity(1.0)
         self.setVisible(True)

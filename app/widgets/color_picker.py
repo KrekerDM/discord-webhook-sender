@@ -56,9 +56,8 @@ class ColorPicker(QWidget):
         self._hex_edit.textEdited.connect(self._on_hex_edited)
         top_row.addWidget(self._hex_edit)
 
-        self._random_btn = QPushButton("🎲")
-        self._random_btn.setProperty("class", "icon")
-        self._random_btn.setFixedSize(30, 30)
+        self._random_btn = QPushButton(tr("color.random"))
+        self._random_btn.setProperty("class", "ghost")
         self._random_btn.setCursor(Qt.PointingHandCursor)
         self._random_btn.setToolTip(tr("color.random_tooltip"))
         self._random_btn.clicked.connect(self._random_color)

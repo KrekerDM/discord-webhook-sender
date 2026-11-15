@@ -42,7 +42,7 @@ def stylesheet() -> str:
         background-color: {c.RAISED};
         color: {c.TEXT};
         border: 1px solid {c.HAIRLINE};
-        padding: 6px 10px;
+        padding: 4px 8px;
         font-size: 13px;
     }}
 
@@ -179,7 +179,7 @@ def stylesheet() -> str:
     QSpinBox {{
         background-color: {c.GROUND};
         border: 1px solid {c.HAIRLINE};
-        padding: 6px 10px;
+        padding: 8px 12px;
         color: {c.TEXT};
         font-family: {c.FONT_FAMILY_MONO};
     }}
@@ -188,13 +188,13 @@ def stylesheet() -> str:
     QComboBox {{
         background-color: {c.GROUND};
         border: 1px solid {c.HAIRLINE};
-        padding: 7px 12px;
+        padding: 8px 12px;
         color: {c.TEXT};
         font-size: 15px;
     }}
     QComboBox:hover {{ border-color: {c.TEXT_DIM}; }}
     QComboBox:on {{ border-color: {c.TEXT}; }}
-    QComboBox::drop-down {{ border: none; width: 26px; }}
+    QComboBox::drop-down {{ border: none; width: 24px; }}
     QComboBox QAbstractItemView {{
         background-color: {c.RAISED};
         color: {c.TEXT_SOFT};
@@ -208,7 +208,7 @@ def stylesheet() -> str:
     QCheckBox {{
         color: {c.TEXT};
         font-size: 15px;
-        spacing: 10px;
+        spacing: 8px;
     }}
     QCheckBox::indicator {{
         width: 16px;
@@ -227,9 +227,9 @@ def stylesheet() -> str:
 
     QPushButton {{
         border: 1px solid {c.HAIRLINE};
-        padding: 9px 18px;
+        padding: 8px 16px;
         font-family: {c.FONT_FAMILY_MONO};
-        font-size: 14px;
+        font-size: 13px;
         background-color: transparent;
         color: {c.TEXT};
     }}
@@ -240,7 +240,7 @@ def stylesheet() -> str:
         background-color: {c.TEXT};
         border-color: {c.TEXT};
         color: {c.GROUND};
-        padding: 10px 22px;
+        padding: 12px 24px;
     }}
     QPushButton[class="primary"]:hover, QPushButton[class="success"]:hover {{
         background-color: {c.LIFT};
@@ -265,12 +265,11 @@ def stylesheet() -> str:
 
     QPushButton[class="ghost"] {{
         background-color: transparent;
-        border-color: transparent;
         color: {c.TEXT_SOFT};
-        padding: 6px 12px;
+        padding: 4px 12px;
     }}
     QPushButton[class="ghost"]:hover {{
-        background-color: {c.HOVER};
+        border-color: {c.TEXT};
         color: {c.TEXT};
     }}
 
@@ -280,7 +279,7 @@ def stylesheet() -> str:
         color: {c.TEXT};
         font-family: {c.FONT_FAMILY};
         text-decoration: underline;
-        padding: 2px;
+        padding: 0px;
     }}
     QPushButton[class="link"]:hover {{ color: {c.LIFT}; }}
 
@@ -300,7 +299,7 @@ def stylesheet() -> str:
         border: none;
         color: {c.TEXT_SOFT};
         text-align: left;
-        padding: 10px 12px;
+        padding: 8px 12px;
         font-family: {c.FONT_FAMILY};
         font-size: 15px;
     }}
@@ -313,7 +312,7 @@ def stylesheet() -> str:
         border: none;
         color: {c.TEXT};
         text-align: left;
-        padding: 10px 12px;
+        padding: 8px 12px;
         font-family: {c.FONT_FAMILY};
         font-size: 15px;
     }}
@@ -349,11 +348,11 @@ def stylesheet() -> str:
     QListWidget::item {{
         background-color: transparent;
         border-bottom: 1px solid {c.HAIRLINE};
-        padding: 2px;
+        padding: 4px;
         margin: 0;
     }}
     QListWidget::item:selected, QListWidget::item:hover {{
-        background-color: {c.HOVER};
+        background-color: {c.RAISED};
     }}
 
     QMenu {{
@@ -362,9 +361,9 @@ def stylesheet() -> str:
         padding: 4px;
     }}
     QMenu::item {{
-        padding: 8px 14px;
+        padding: 8px 16px;
         color: {c.TEXT_SOFT};
-        font-size: 14px;
+        font-size: 15px;
     }}
     QMenu::item:selected {{
         background-color: {c.HOVER};
