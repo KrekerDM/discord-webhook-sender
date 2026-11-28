@@ -226,7 +226,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
 
         "msg.content_title": "Message content",
         "msg.content_placeholder": "Message text (supports Discord markdown)",
-        "msg.username_label": "BOT NAME (override)",
+        "msg.username_label": "Bot name (override)",
         "msg.username_placeholder": "Leave empty to use the webhook's default name",
         "msg.avatar_label": "Avatar (override), URL",
         "msg.avatar_placeholder": "Image link",
